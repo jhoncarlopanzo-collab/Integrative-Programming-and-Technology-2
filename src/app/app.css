@@ -1,32 +1,106 @@
+.main-container {
+  height: 100vh;
+  width: 100%;
+  background-image: url('../assets/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
 
-.portfolio-container {
-  max-width: 600px;
-  margin: 50px auto;
-  padding: 30px;
-  background-color: #f7f7f7; 
-  border-radius: 10px;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
   text-align: center;
+  top: 30%;
+  transform: translateY(-30%);
+  color: white;
+  text-shadow: 2px 2px 5px black;
 }
 
+.login-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 2;
+  padding: 10px 20px;
+  background: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
 
-.portfolio-container h1 {
-  color: #2c3e50;
-  font-size: 36px;
+.login-sidebar {
+  position: fixed;
+  top: 0;
+  right: -320px;
+  width: 300px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-left: 1px solid rgba(255,255,255,0.3);
+  padding: 60px 20px 20px 20px;
+  box-shadow: -2px 0 10px rgba(0,0,0,0.3);
+  transition: right 0.3s ease;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.login-sidebar.open {
+  right: 0;
+}
+
+.close-sidebar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  cursor: pointer;
+}
+
+.login-sidebar input {
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.login-sidebar button:not(.close-sidebar) {
+  width: 100%;
+  padding: 12px;
+  background: #28a745;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 16px;
+  margin-top: 10px;
+}
+
+.login-sidebar h2 {
+  text-align: center;
   margin-bottom: 20px;
-}
-
-
-.info p {
-  font-size: 18px;
-  color: #34495e;
-  margin: 8px 0;
-}
-
-.bio {
-  margin-top: 25px;
-  font-size: 20px;
-  color: #16a085;
-  font-style: italic;
+  color: #333;
 }

@@ -1,13 +1,21 @@
-<div class="portfolio-container">
-  <h1>My Portfolio</h1>
-  <div class="info">
-    <p><strong>Name:</strong> Jhon Carlo Panzo</p>
-    <p><strong>Age:</strong> 21</p>
-    <p><strong>Course:</strong> BSIT-3A</p>
-    <p><strong>Hobbies:</strong> Doom scrolling</p>
-    <p><strong>Gender:</strong> Male</p>
+<div class="main-container">
+  <div class="overlay"></div>
+
+  <button class="login-toggle" (click)="toggleLogin()">Login</button>
+
+  <div class="content">
+    <h1>Welcome to Hotel Management System</h1>
+    <p>Please login to continue</p>
   </div>
-  <h2 class="bio">
-    I'm just a kid who once dreamed of becoming a civil engineer but for some reason, I am here. LOL
-  </h2>
+
+  <div class="login-sidebar" [class.open]="showLogin">
+    <button class="close-sidebar" (click)="toggleLogin()">×</button>
+
+    <h2>Login</h2>
+
+    <input type="text" [(ngModel)]="username" placeholder="Username">
+    <input type="password" [(ngModel)]="password" placeholder="Password">
+
+    <button (click)="login()">Login</button>
+  </div>
 </div>
