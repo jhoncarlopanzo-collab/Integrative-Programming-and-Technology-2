@@ -1,20 +1,27 @@
-<div class="main-container" *ngIf="currentView === 'home'">
+<div class="main-container">
+
   <div class="overlay"></div>
+
 
   <button class="login-toggle" (click)="toggleLogin()">Login</button>
   <button class="signup-toggle" (click)="toggleSignUp()">Sign Up</button>
 
+ 
   <div class="content">
     <h1>Welcome to Hotel Management System</h1>
     <p>Please login or register</p>
   </div>
 
-
+ 
   <div class="sidebar" [class.open]="showLogin">
     <button class="close-btn" (click)="toggleLogin()">×</button>
     <h2>Login</h2>
     <input type="email" [(ngModel)]="username" placeholder="Email">
+    <div class="error-msg" *ngIf="loginEmailError">{{ loginEmailError }}</div>
+
     <input type="password" [(ngModel)]="password" placeholder="Password">
+    <div class="error-msg" *ngIf="loginPasswordError">{{ loginPasswordError }}</div>
+
     <button (click)="login()">Login</button>
   </div>
 
@@ -23,34 +30,41 @@
     <button class="close-btn" (click)="toggleSignUp()">×</button>
     <h2>Sign Up</h2>
     <input type="text" [(ngModel)]="name" placeholder="Full Name">
+    <div class="error-msg" *ngIf="signupNameError">{{ signupNameError }}</div>
+
     <input type="email" [(ngModel)]="username" placeholder="Email">
+    <div class="error-msg" *ngIf="signupEmailError">{{ signupEmailError }}</div>
+
     <input type="password" [(ngModel)]="password" placeholder="Password">
+    <div class="error-msg" *ngIf="signupPasswordError">{{ signupPasswordError }}</div>
+
     <input type="password" [(ngModel)]="confirmPassword" placeholder="Confirm Password">
+    <div class="error-msg" *ngIf="signupConfirmError">{{ signupConfirmError }}</div>
+
     <button (click)="register()">Register</button>
   </div>
-</div>
 
 
-<div class="users-table" *ngIf="currentUserType">
-  <h2>{{ currentUserType === 'admin' ? 'All Admins' : 'All Users' }}</h2>
-  <button (click)="logout()">Logout</button>
-
-  <table>
-    <thead>
-      <tr>
-        <th>#</th>
-        <th>Full Name</th>
-        <th>Email</th>
-        <th>Password</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let u of (currentUserType === 'admin' ? admins : users); let i = index">
-        <td>{{ i + 1 }}</td>
-        <td>{{ u.name || 'Admin' }}</td>
-        <td>{{ u.username }}</td>
-        <td>{{ u.password }}</td>
-      </tr>
-    </tbody>
-  </table>
+  <div *ngIf="currentUserType" class="dashboard">
+    <h2>{{ currentUserType === 'admin' ? 'All Admins' : 'All Users' }}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Password</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of (currentUserType === 'admin' ? [{name:'Admin', username:'admin123', password:'1234'}] : users); let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ u.name || 'Admin' }}</td>
+          <td>{{ u.username }}</td>
+          <td>{{ u.password }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <button (click)="logout()">Logout</button>
+  </div>
 </div>

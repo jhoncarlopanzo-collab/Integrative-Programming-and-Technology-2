@@ -1,18 +1,16 @@
 .main-container {
-  height: 80vh;
+  height: 100vh;
   background: url('../assets/background.jpg') center/cover no-repeat;
   position: relative;
   overflow: hidden;
 }
 
-/* Overlay */
 .overlay {
   position: absolute;
   width: 100%;
   height: 100%;
   background: rgba(0,0,0,0.4);
 }
-
 
 .login-toggle, .signup-toggle {
   position: absolute;
@@ -25,7 +23,6 @@
 
 .login-toggle { right: 20px; background: blue; }
 .signup-toggle { right: 120px; background: green; }
-
 
 .content {
   position: absolute;
@@ -45,62 +42,37 @@
   padding: 20px;
   transition: 0.3s ease;
   z-index: 10;
-
   background: rgba(255,255,255,0.2);
   backdrop-filter: blur(12px);
 }
 
 .sidebar.open { right: 0; }
-
 .close-btn {
   position: absolute;
   top: 10px;
   right: 10px;
-  font-size: 18px;
-  font-weight: bold;
+  width: 30px;
+  height: 30px;
   background: none;
   border: none;
+  font-size: 18px;
+  font-weight: bold;
+  color: black;
   cursor: pointer;
 }
 
-.sidebar input {
-  width: 100%;
-  margin: 10px 0;
-  padding: 10px;
-}
+.sidebar input { width: 100%; margin: 10px 0; padding: 10px; }
+.sidebar button:not(.close-btn) { width: 100%; padding: 10px; background: rgb(19, 20, 19); color: white; border: none; }
 
-.sidebar button:not(.close-btn) {
-  width: 100%;
-  padding: 10px;
-  background: rgb(19, 20, 19);
-  color: white;
-  border: none;
-}
 
-.users-table {
-  padding: 20px;
-  max-width: 900px;
-  margin: auto;
+.dashboard { 
+  margin-top: 60px; 
+  text-align: center; 
 }
+.dashboard table {
+  width: 80%; margin: 20px auto; border-collapse: collapse; background: rgba(255,255,255,0.9);
+}
+.dashboard th, .dashboard td { border: 1px solid #333; padding: 8px; }
+.dashboard th { background: #333; color: white; }
 
-.users-table table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.users-table th, .users-table td {
-  padding: 10px;
-  border: 1px solid #333;
-  text-align: left;
-}
-
-.users-table th {
-  background-color: #444;
-  color: white;
-}
-
-.users-table button {
-  margin-bottom: 10px;
-  padding: 5px 15px;
-  cursor: pointer;
-}
+.error-msg { color: red; font-size: 12px; margin-bottom: 5px; }

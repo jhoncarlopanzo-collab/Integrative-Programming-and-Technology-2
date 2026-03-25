@@ -10,33 +10,42 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./app.css'],
 })
 export class App {
+
   name = '';
   username = '';
   password = '';
   confirmPassword = '';
 
+
   showLogin = false;
   showSignUp = false;
 
-  currentView: 'home' | 'admin' | 'user' = 'home';
+  currentUserType: 'admin' | 'user' | null = null;
+
 
   users: any[] = JSON.parse(localStorage.getItem('users') || '[]');
-  admins: any[] = [
-    { name: 'Admin', username: 'admin123', password: '1234' }
-  ];
 
-  currentUserType: 'admin' | 'user' | null = null;
+ 
+  loginEmailError = '';
+  loginPasswordError = '';
+
+  signupNameError = '';
+  signupEmailError = '';
+  signupPasswordError = '';
+  signupConfirmError = '';
 
   toggleLogin() {
     this.showLogin = !this.showLogin;
     this.showSignUp = false;
     this.clearFields();
+    this.clearErrors();
   }
 
   toggleSignUp() {
     this.showSignUp = !this.showSignUp;
     this.showLogin = false;
     this.clearFields();
+    this.clearErrors();
   }
 
   clearFields() {
@@ -46,81 +55,89 @@ export class App {
     this.confirmPassword = '';
   }
 
+  clearErrors() {
+    this.loginEmailError = '';
+    this.loginPasswordError = '';
+    this.signupNameError = '';
+    this.signupEmailError = '';
+    this.signupPasswordError = '';
+    this.signupConfirmError = '';
+  }
+
   login() {
+    this.clearErrors();
+
     if (!this.username) {
-      alert('Please enter your email');
+      this.loginEmailError = 'Please enter your email';
       return;
     }
+
     if (!this.password) {
-      alert('Please enter your password');
+      this.loginPasswordError = 'Please enter your password';
       return;
     }
 
     if (this.username === 'admin123' && this.password === '1234') {
       this.currentUserType = 'admin';
-      this.currentView = 'home';
       this.clearFields();
     } else {
-      const user = this.users.find(u => u.username === this.username && u.password === this.password);
+      const user = this.users.find(
+        (u: any) => u.username === this.username && u.password === this.password
+      );
+
       if (user) {
         this.currentUserType = 'user';
-        this.currentView = 'home';
         this.clearFields();
       } else {
-    
         const emailExists = this.users.some(u => u.username === this.username);
         if (emailExists) {
-          alert('Incorrect password');
+          this.loginPasswordError = 'Incorrect password';
         } else {
-          alert('Email not registered');
+          this.loginEmailError = 'Email not registered';
         }
       }
     }
   }
 
   register() {
+    this.clearErrors();
+
     if (!this.name) {
-      alert('Please enter your full name');
-      return;
+      this.signupNameError = 'Please enter your full name';
     }
+
     if (!this.username) {
-      alert('Please enter your email');
-      return;
+      this.signupEmailError = 'Please enter your email';
+    } else {
+      const emailPattern = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
+      if (!emailPattern.test(this.username)) {
+        this.signupEmailError = 'Invalid email format';
+      }
     }
+
     if (!this.password) {
-      alert('Please enter a password');
-      return;
+      this.signupPasswordError = 'Please enter a password';
     }
+
     if (!this.confirmPassword) {
-      alert('Please confirm your password');
-      return;
+      this.signupConfirmError = 'Please confirm your password';
+    } else if (this.password && this.confirmPassword && this.password !== this.confirmPassword) {
+      this.signupConfirmError = 'Passwords do not match';
     }
 
-
-    const emailPattern = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
-    if (!emailPattern.test(this.username)) {
-      alert('Invalid email format');
+    if (this.signupNameError || this.signupEmailError || this.signupPasswordError || this.signupConfirmError) {
       return;
     }
-
-   
-    if (this.password !== this.confirmPassword) {
-      alert('Passwords do not match');
-      return;
-    }
-
 
     const exists = this.users.find(u => u.username === this.username);
     if (exists) {
-      alert('User already exists!');
+      this.signupEmailError = 'User already exists!';
       return;
     }
 
-   
     this.users.push({ name: this.name, username: this.username, password: this.password });
     localStorage.setItem('users', JSON.stringify(this.users));
 
-    alert('Registration successful! Please login.');
     this.showSignUp = false;
     this.showLogin = true;
     this.clearFields();
@@ -128,9 +145,9 @@ export class App {
 
   logout() {
     this.currentUserType = null;
-    this.currentView = 'home';
     this.showLogin = false;
     this.showSignUp = false;
     this.clearFields();
+    this.clearErrors();
   }
 }
