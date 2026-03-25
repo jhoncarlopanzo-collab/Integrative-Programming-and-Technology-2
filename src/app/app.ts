@@ -10,6 +10,7 @@ import { CommonModule } from '@angular/common';
   styleUrls: ['./app.css'],
 })
 export class App {
+  name = '';
   username = '';
   password = '';
   confirmPassword = '';
@@ -19,96 +20,117 @@ export class App {
 
   currentView: 'home' | 'admin' | 'user' = 'home';
 
-  
+  users: any[] = JSON.parse(localStorage.getItem('users') || '[]');
+  admins: any[] = [
+    { name: 'Admin', username: 'admin123', password: '1234' }
+  ];
+
+  currentUserType: 'admin' | 'user' | null = null;
+
   toggleLogin() {
     this.showLogin = !this.showLogin;
     this.showSignUp = false;
     this.clearFields();
   }
 
-
   toggleSignUp() {
     this.showSignUp = !this.showSignUp;
     this.showLogin = false;
-    this.clearFields(); 
+    this.clearFields();
   }
 
-
   clearFields() {
+    this.name = '';
     this.username = '';
     this.password = '';
     this.confirmPassword = '';
   }
 
-  
   login() {
-    if (this.username === 'admin123' && this.password === '1234') {
-      localStorage.setItem('lastUser', 'admin');
-      this.clearFields(); 
-      this.currentView = 'admin';
-    } else {
-      const users = JSON.parse(localStorage.getItem('users') || '[]');
-      const user = users.find(
-        (u: any) => u.username === this.username && u.password === this.password
-      );
+    if (!this.username) {
+      alert('Please enter your email');
+      return;
+    }
+    if (!this.password) {
+      alert('Please enter your password');
+      return;
+    }
 
+    if (this.username === 'admin123' && this.password === '1234') {
+      this.currentUserType = 'admin';
+      this.currentView = 'home';
+      this.clearFields();
+    } else {
+      const user = this.users.find(u => u.username === this.username && u.password === this.password);
       if (user) {
-        localStorage.setItem('lastUser', this.username);
-        this.clearFields(); 
-        this.currentView = 'user';
+        this.currentUserType = 'user';
+        this.currentView = 'home';
+        this.clearFields();
       } else {
-        alert('Login failed');
+    
+        const emailExists = this.users.some(u => u.username === this.username);
+        if (emailExists) {
+          alert('Incorrect password');
+        } else {
+          alert('Email not registered');
+        }
       }
     }
   }
 
-  
   register() {
-    if (!this.username || !this.password || !this.confirmPassword) {
-      alert('Please fill all fields');
+    if (!this.name) {
+      alert('Please enter your full name');
       return;
     }
+    if (!this.username) {
+      alert('Please enter your email');
+      return;
+    }
+    if (!this.password) {
+      alert('Please enter a password');
+      return;
+    }
+    if (!this.confirmPassword) {
+      alert('Please confirm your password');
+      return;
+    }
+
 
     const emailPattern = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
     if (!emailPattern.test(this.username)) {
-      alert('Please enter a valid email address');
+      alert('Invalid email format');
       return;
     }
 
+   
     if (this.password !== this.confirmPassword) {
       alert('Passwords do not match');
       return;
     }
 
-    const users = JSON.parse(localStorage.getItem('users') || '[]');
-    const exists = users.find((u: any) => u.username === this.username);
 
+    const exists = this.users.find(u => u.username === this.username);
     if (exists) {
       alert('User already exists!');
       return;
     }
 
-    users.push({ username: this.username, password: this.password });
-    localStorage.setItem('users', JSON.stringify(users));
+   
+    this.users.push({ name: this.name, username: this.username, password: this.password });
+    localStorage.setItem('users', JSON.stringify(this.users));
 
     alert('Registration successful! Please login.');
-
-    this.currentView = 'home';
-
     this.showSignUp = false;
     this.showLogin = true;
-
-    this.clearFields(); 
+    this.clearFields();
   }
 
   logout() {
-    localStorage.removeItem('lastUser');
-
+    this.currentUserType = null;
     this.currentView = 'home';
-
     this.showLogin = false;
     this.showSignUp = false;
-
     this.clearFields();
   }
 }

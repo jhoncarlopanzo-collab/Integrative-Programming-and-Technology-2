@@ -1,5 +1,4 @@
-<div *ngIf="currentView === 'home'" class="main-container">
-
+<div class="main-container" *ngIf="currentView === 'home'">
   <div class="overlay"></div>
 
   <button class="login-toggle" (click)="toggleLogin()">Login</button>
@@ -10,34 +9,48 @@
     <p>Please login or register</p>
   </div>
 
-  
+
   <div class="sidebar" [class.open]="showLogin">
-    <button class="close" (click)="toggleLogin()">×</button>
+    <button class="close-btn" (click)="toggleLogin()">×</button>
     <h2>Login</h2>
     <input type="email" [(ngModel)]="username" placeholder="Email">
     <input type="password" [(ngModel)]="password" placeholder="Password">
     <button (click)="login()">Login</button>
   </div>
 
-  
+
   <div class="sidebar" [class.open]="showSignUp">
-    <button class="close" (click)="toggleSignUp()">×</button>
+    <button class="close-btn" (click)="toggleSignUp()">×</button>
     <h2>Sign Up</h2>
+    <input type="text" [(ngModel)]="name" placeholder="Full Name">
     <input type="email" [(ngModel)]="username" placeholder="Email">
     <input type="password" [(ngModel)]="password" placeholder="Password">
     <input type="password" [(ngModel)]="confirmPassword" placeholder="Confirm Password">
     <button (click)="register()">Register</button>
   </div>
-
 </div>
 
 
-<div *ngIf="currentView === 'admin'" class="dashboard">
-  <h1>Admin Dashboard</h1>
+<div class="users-table" *ngIf="currentUserType">
+  <h2>{{ currentUserType === 'admin' ? 'All Admins' : 'All Users' }}</h2>
   <button (click)="logout()">Logout</button>
-</div>
 
-<div *ngIf="currentView === 'user'" class="dashboard">
-  <h1>User Dashboard</h1>
-  <button (click)="logout()">Logout</button>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Password</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of (currentUserType === 'admin' ? admins : users); let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ u.name || 'Admin' }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.password }}</td>
+      </tr>
+    </tbody>
+  </table>
 </div>
