@@ -1,106 +1,102 @@
 .main-container {
   height: 100vh;
-  width: 100%;
-  background-image: url('../assets/background.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
+  background: url('../assets/background.jpg') center/cover no-repeat;
   position: relative;
   overflow: hidden;
-  font-family: Arial, sans-serif;
 }
 
 .overlay {
   position: absolute;
-  top: 0;
-  left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.3);
-  z-index: 1;
+  background: rgba(0,0,0,0.4);
 }
 
-.content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  top: 30%;
-  transform: translateY(-30%);
+
+.login-toggle, .signup-toggle {
+  position: absolute;
+  top: 20px;
+  padding: 10px 20px;
+  border: none;
   color: white;
-  text-shadow: 2px 2px 5px black;
+  cursor: pointer;
 }
 
 .login-toggle {
-  position: absolute;
-  top: 20px;
   right: 20px;
-  z-index: 2;
-  padding: 10px 20px;
-  background: #007bff;
-  color: white;
-  border: none;
-  cursor: pointer;
-  border-radius: 5px;
+  background: blue;
 }
 
-.login-sidebar {
+.signup-toggle {
+  right: 120px;
+  background: green;
+}
+
+
+.content {
+  position: absolute;
+  top: 30%;
+  width: 100%;
+  text-align: center;
+  color: white;
+}
+
+
+.sidebar {
   position: fixed;
   top: 0;
   right: -320px;
   width: 300px;
   height: 100%;
-  background: rgba(255, 255, 255, 0.25);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-left: 1px solid rgba(255,255,255,0.3);
-  padding: 60px 20px 20px 20px;
-  box-shadow: -2px 0 10px rgba(0,0,0,0.3);
-  transition: right 0.3s ease;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
+  padding: 20px;
+  transition: 0.3s ease;
+  z-index: 10;
+
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(12px);
 }
 
-.login-sidebar.open {
+.sidebar.open {
   right: 0;
 }
 
-.close-sidebar {
+
+.close-btn {
   position: absolute;
   top: 10px;
   right: 10px;
-  background: transparent;
+  width: 30px;
+  height: 30px;
+
+  background: none;
   border: none;
-  font-size: 24px;
+
+  font-size: 18px;
   font-weight: bold;
-  color: #333;
+  color: black;
   cursor: pointer;
 }
 
-.login-sidebar input {
+
+.sidebar input {
   width: 100%;
-  margin-bottom: 15px;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  font-size: 14px;
+  margin: 10px 0;
+  padding: 10px;
 }
 
-.login-sidebar button:not(.close-sidebar) {
+
+.sidebar button:not(.close-btn) {
   width: 100%;
-  padding: 12px;
-  background: #28a745;
+  padding: 10px;
+  background: rgb(19, 20, 19);
   color: white;
   border: none;
-  cursor: pointer;
-  border-radius: 5px;
-  font-size: 16px;
-  margin-top: 10px;
 }
 
-.login-sidebar h2 {
-  text-align: center;
-  margin-bottom: 20px;
-  color: #333;
+.dashboard {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
 }
