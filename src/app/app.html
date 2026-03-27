@@ -1,0 +1,122 @@
+<div class="main-container" *ngIf="!currentUserType">
+  <div class="overlay"></div>
+
+  <div class="nav-buttons">
+    <button class="login-toggle" (click)="toggleLogin()">Login</button>
+    <button class="signup-toggle" (click)="toggleSignUp()">Sign Up</button>
+  </div>
+
+  <div class="content">
+    <h1>Panzo's Hotel</h1>
+    <p>Management System</p>
+  </div>
+</div>
+
+<div class="sidebar" [class.open]="showLogin">
+  <button class="close-btn" (click)="toggleLogin()">×</button>
+  <div class="sidebar-header">
+    <h2>Login</h2>
+    <p>Enter your credentials to continue</p>
+  </div>
+
+  <div class="input-group">
+    <label>Email / Username</label>
+    <input type="email" [(ngModel)]="username" placeholder="admin@hotel.com">
+    <div class="error-msg" *ngIf="loginEmailError">{{ loginEmailError }}</div>
+  </div>
+
+  <div class="input-group">
+    <label>Password</label>
+    <input type="password" [(ngModel)]="password" placeholder="••••••••">
+    <div class="error-msg" *ngIf="loginPasswordError">{{ loginPasswordError }}</div>
+  </div>
+
+  <button class="btn-submit" (click)="login()">Login</button>
+</div>
+
+<div class="sidebar" [class.open]="showSignUp">
+  <button class="close-btn" (click)="toggleSignUp()">×</button>
+  <div class="sidebar-header">
+    <h2>{{ isEditing ? 'Edit User' : 'Sign Up' }}</h2>
+    <p>{{ isEditing ? 'Update user information' : 'Create a new account' }}</p>
+  </div>
+
+  <div class="input-group">
+    <label>Full Name</label>
+    <input type="text" [(ngModel)]="name" placeholder="John Doe">
+    <div class="error-msg" *ngIf="signupNameError">{{ signupNameError }}</div>
+  </div>
+
+  <div class="input-group">
+    <label>Email Address</label>
+    <input type="email" [(ngModel)]="username" placeholder="name@email.com">
+    <div class="error-msg" *ngIf="signupEmailError">{{ signupEmailError }}</div>
+  </div>
+
+  <div class="input-group">
+    <label>Password</label>
+    <input type="password" [(ngModel)]="password" placeholder="••••••••">
+    <div class="error-msg" *ngIf="signupPasswordError">{{ signupPasswordError }}</div>
+  </div>
+
+  <button class="btn-submit" (click)="register()">
+    {{ isEditing ? 'Save Changes' : 'Register' }}
+  </button>
+</div>
+
+<div *ngIf="currentUserType" class="dashboard-container">
+  
+  <div class="dashboard-header" *ngIf="currentUserType">
+  <div class="welcome-section">
+    <h1>Panzo's Hotel <span class="badge-admin">{{ currentUserType }}</span></h1>
+    <p>Logged in as: <strong>{{ name || username }}</strong></p>
+  </div>
+  
+  <div class="header-actions">
+    <button class="btn-add" (click)="startAddUser()">+ Add User</button>
+    <button class="btn-logout" (click)="logout()">
+      Logout
+    </button>
+  </div>
+</div>
+
+  <div class="search-container">
+    <input type="text" placeholder="Search by name or email..." 
+           (input)="onSearch($event.target.value)" class="search-bar">
+  </div>
+
+  <div class="table-wrapper">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th class="text-center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of filteredUsers; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td><strong>{{ u.name }}</strong></td>
+          <td>{{ u.username }}</td>
+          <td>
+            <span class="role-badge" [class.admin-badge]="u.username === 'admin123'">
+              {{ u.username === 'admin123' ? 'admin' : 'user' }}
+            </span>
+          </td>
+          <td>
+            <div class="action-cell">
+              <button class="btn-edit" (click)="startEdit(u)">Edit</button>
+              <button class="btn-delete" (click)="deleteUser(u)">Delete</button>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="filteredUsers.length === 0">
+          <td colspan="5" class="text-center">No users found matching your search.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
